@@ -1,0 +1,71 @@
+<title>OntoPortal Cheat Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* layout: header, filter buttons and search, one table in guideline order */
+:root{--bg:#f6f8f8;--card:#fff;--fg:#15262b;--mut:#586b71;--line:#d5dfe1;--band:#e8eef0;--M:#a8322a;--R:#17649a;--O:#5c6b2f;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a1d;--card:#172428;--fg:#e4eef0;--mut:#9db1b7;--line:#2c3e44;--band:#203238;--M:#ff978d;--R:#7cc3f2;--O:#c0d184;--on:#101a1d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a1d;--card:#172428;--fg:#e4eef0;--mut:#9db1b7;--line:#2c3e44;--band:#203238;--M:#ff978d;--R:#7cc3f2;--O:#c0d184;--on:#101a1d;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:1500px;margin:auto;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:1.6rem;margin:0}p{color:var(--mut);margin:8px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+button,input{font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);padding:7px 12px}
+button{cursor:pointer;font-weight:600}button[data-u]{color:var(--c);border-color:var(--c)}
+button[aria-pressed="true"]{background:var(--c,var(--fg));border-color:var(--c,var(--fg));color:var(--on)}
+input{flex:1 1 200px;min-width:0}:focus-visible{outline:2px solid var(--R);outline-offset:2px}
+.M{--c:var(--M)}.R{--c:var(--R)}.O{--c:var(--O)}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.sec th{background:var(--band)}td.u{color:var(--c);font-weight:600}
+code{font:12.5px "IBM Plex Mono",ui-monospace,monospace}
+table{min-width:1080px;table-layout:fixed}
+th:nth-child(1){width:13%}th:nth-child(2){width:23%}th:nth-child(3){width:10%}th:nth-child(4){width:7%}th:nth-child(5){width:17%}th:nth-child(6){width:30%}
+td{overflow-wrap:anywhere}td.a{font-weight:600}a{color:var(--R)}
+figure{margin:6px 0}figcaption{font-size:12px;color:var(--mut)}
+.zoom{padding:2px;background:#fff;max-width:100%;cursor:zoom-in}.zoom img{display:block;max-width:100%}
+dialog{padding:8px;background:#fff;border:1px solid var(--line);max-width:95vw;cursor:zoom-out}dialog img{display:block;max-width:100%}
+.h{border:0;background:none;padding:0;font:inherit;font-weight:600;text-align:left;cursor:help}
+#tip{position:fixed;z-index:20;box-sizing:border-box;width:min(340px,calc(100vw - 24px));max-height:60vh;overflow:auto;white-space:pre-line;background:var(--fg);color:var(--bg);padding:10px 12px;border-radius:6px;font-size:13px}
+.more{margin-top:6px;padding:2px 8px;font-size:12px;font-weight:600;color:var(--R)}
+.det td{background:var(--band)}.det div{position:sticky;left:10px;max-width:min(760px,calc(100vw - 56px))}
+.det h3{font-size:13px;margin:10px 0 2px}.det h3:first-child{margin-top:2px}.det p{color:var(--fg);margin:3px 0}
+.v{margin-bottom:8px}.v ul{margin:2px 0 0;padding-left:18px}summary{cursor:pointer;color:var(--R);font-weight:600}
+pre{font:12px/1.4 "IBM Plex Mono",ui-monospace,monospace;white-space:pre-wrap;margin:4px 0}.det figure{max-width:420px}
+</style>
+<main>
+<h1>OntoPortal Metadata Cheat Sheet</h1>
+<p>OntoPortal Federation Metadata Guidelines v1.0.0 (under review). Filter by Usage; select more than one level to combine them.</p>
+<div class="bar" id="bar" role="group" aria-label="Filter by usage"><button id="all">All (99)</button><input id="q" type="search" placeholder="Search attributes, properties, guidance, examples" aria-label="Search"><button id="exp" type="button">Expand all</button></div>
+<p id="count" aria-live="polite"></p>
+<div class="wrap"><table><thead><tr><th><button class="h" data-tip="The metadata property, listed following the metadata organisation inside the edition page of the semantic artefact in OntoPortal." aria-describedby="tip">Attribute <span aria-hidden="true">ⓘ</span></button></th><th><button class="h" data-tip="A definition, proposed by the authors of these guidelines, focused on semantic artefacts and inspired by the original definitions of the used and alternative semantic web properties." aria-describedby="tip">Description <span aria-hidden="true">ⓘ</span></button></th><th><button class="h" data-tip="Mandatory: Properties that must be filled in within the corresponding OntoPortal metadata record.&#10;Recommended: Properties that are recommended, typically to improve the FAIRness of the semantic artefact.&#10;Optional: Properties that should be filled to add further metadata information and which might slightly also improve the FAIRness score." aria-describedby="tip">Usage <span aria-hidden="true">ⓘ</span></button></th><th><button class="h" data-tip="This tells us which FAIR principles the property is associated with, based on MOD. Changing this metadata property in OntoPortal will have an impact on the listed principles sub-scores." aria-describedby="tip">FAIR <span aria-hidden="true">ⓘ</span></button></th><th><button class="h" data-tip="This tells the semantic web property OntoPortal uses to encode the metadata. As much as possible the property is the one suggested by MOD, except for the ones which pre-exist MOD that may be different for backward compatibility." aria-describedby="tip">Property <span aria-hidden="true">ⓘ</span></button></th><th><button class="h" data-tip="Positive and negative examples of values." aria-describedby="tip">Example <span aria-hidden="true">ⓘ</span></button></th></tr></thead><tbody id="t"></tbody></table></div>
+<p>Descriptions, examples and recommendations come from the guidelines. Screenshots are inside each row's panel; select one to enlarge it.</p>
+<p>Built from <b>__PDF__</b> (version __VERSION__, created __CREATED__) on __BUILT__. Licence: CC BY 4.0.</p>
+<dialog id="dlg"><img id="big" alt=""></dialog>
+<div id="tip" role="tooltip" hidden></div>
+</main>
+<script>
+const D=__DATA__,S=__SECTIONS__,N={M:"Mandatory",R:"Recommended",O:"Optional"},on=new Set(),$=i=>document.getElementById(i);
+const md=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`(.+?)`/g,"<code>$1</code>");
+for(const u in N){const b=document.createElement("button");b.className=u;b.dataset.u=u;b.textContent=N[u]+" ("+D.filter(r=>r[3]==u).length+")";b.onclick=()=>{on.has(u)?on.delete(u):on.add(u);draw()};$("bar").insertBefore(b,$("q"))}
+$("all").onclick=()=>{on.clear();draw()};$("q").oninput=draw;
+const open=new Set();let shown=[];
+function draw(){
+ document.querySelectorAll("[data-u]").forEach(b=>b.setAttribute("aria-pressed",on.has(b.dataset.u)));
+ $("all").setAttribute("aria-pressed",!on.size);
+ const q=$("q").value.trim().toLowerCase(),f=D.filter(r=>(!on.size||on.has(r[3]))&&(r[1]+" "+r[5]+" "+r[10]+" "+r[6].replace(/<[^>]*>/g," ")).toLowerCase().includes(q));
+ shown=f.map(r=>r[0]);$("exp").textContent=shown.length&&shown.every(k=>open.has(k))?"Collapse all":"Expand all";
+ $("count").textContent=f.length+" of 99 attributes shown";
+ $("t").innerHTML=S.map((s,i)=>{const g=f.filter(r=>r[7]==i+1);return g.length?`<tr class="sec"><th colspan="6">${s}</th></tr>`+g.map(r=>`<tr><td class="a">${md(r[1])}<br><button class="more" data-k="${r[0]}" aria-expanded="${open.has(r[0])}">${open.has(r[0])?"▾":"▸"} ${r[9]?"How to fill in":"Details"}</button></td><td class="d">${r[2]}</td><td class="u ${r[3]}">${N[r[3]]}</td><td>${md(r[4])}</td><td class="p">${md(r[5])}</td><td class="e">${r[6]}</td></tr>`+(open.has(r[0])?`<tr class="det"><td colspan="6"><div>${r[8]}</div></td></tr>`:"")).join(""):""}).join("")||'<tr><td colspan="6">No attribute matches. Clear the search or choose All.</td></tr>';
+}
+draw();
+$("exp").onclick=()=>{const c=shown.every(k=>open.has(k));shown.forEach(k=>c?open.delete(k):open.add(k));draw()};
+$("t").addEventListener("click",e=>{const m=e.target.closest(".more");if(m){const k=m.dataset.k;open.has(k)?open.delete(k):open.add(k);draw();document.querySelector(`.more[data-k="${k}"]`).focus({preventScroll:true});return}const b=e.target.closest(".zoom");if(b){$("big").src=b.firstChild.src;$("big").alt=b.firstChild.alt;$("dlg").showModal()}});
+$("dlg").onclick=()=>$("dlg").close();
+const tip=$("tip"),hide=()=>tip.hidden=true;
+document.querySelectorAll(".h").forEach(h=>{
+ const show=()=>{tip.textContent=h.dataset.tip;tip.hidden=false;const r=h.getBoundingClientRect();tip.style.left=Math.max(12,Math.min(r.left,innerWidth-tip.offsetWidth-12))+"px";tip.style.top=r.bottom+8+"px"};
+ h.onmouseenter=h.onfocus=h.onclick=show;h.onmouseleave=h.onblur=hide;
+});
+addEventListener("scroll",hide);addEventListener("keydown",e=>{if(e.key=="Escape")hide()});
+</script>
