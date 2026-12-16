@@ -323,7 +323,15 @@ def main():
         sys.exit(1)
     tpl = (ROOT / "build" / "template.html").read_text()
     built = datetime.date.today().isoformat()
-    page = (tpl.replace("__DATA__", json.dumps(rows).replace("</", "<\\/")).replace("__SECTIONS__", json.dumps(secs))
+    import base64
+    ff = ""
+    for f, fam, w in [("ibm-plex-sans-latin-400-normal.woff2", "IBM Plex Sans", 400),
+                      ("ibm-plex-sans-latin-600-normal.woff2", "IBM Plex Sans", 600),
+                      ("ibm-plex-mono-latin-400-normal.woff2", "IBM Plex Mono", 400)]:
+        b = base64.b64encode((ROOT / "build" / "fonts" / f).read_bytes()).decode()
+        ff += ("@font-face{font-family:'%s';font-weight:%d;font-display:swap;"
+               "src:url(data:font/woff2;base64,%s) format('woff2')}\n" % (fam, w, b))
+    page = (tpl.replace("__FONTS__", ff).replace("__DATA__", json.dumps(rows).replace("</", "<\\/")).replace("__SECTIONS__", json.dumps(secs))
             .replace("__PDF__", html.escape(PDF.name)).replace("__VERSION__", html.escape(meta["version"]))
             .replace("__CREATED__", html.escape(meta["created"])).replace("__BUILT__", built))
     (ROOT / "docs").mkdir(exist_ok=True)
