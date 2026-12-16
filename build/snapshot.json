@@ -47,7 +47,7 @@
  "Version information": {
   "n": "1.6",
   "usage": "M",
-  "desc": "The version information of the ontology.",
+  "desc": "The version information of the semantic artefact.",
   "fair": "R1.2",
   "prop": "`omv:versionIRI`",
   "example": "Accepted: 1.0.0, 2019-03-15 Not accepted: v1.1, version 2026.",
@@ -83,7 +83,7 @@
  "Formality level": {
   "n": "1.10",
   "usage": "R",
-  "desc": "Level of formality of the semantic artefact as defined by the Networked Knowledge Organisation Systems Types Vocabulary.",
+  "desc": "Level of formality of the semantic artefact as defined by the Networked Knowledge Organisation Systems Types Vocabulary (https://nkos.dublincore.org/nkos-type.html).",
   "fair": "I1, I3",
   "prop": "`omv:hasFormalityLevel`",
   "example": "–",
@@ -96,7 +96,7 @@
   "fair": "I1, I3",
   "prop": "`omv:hasOntologySyntax`",
   "example": "–",
-  "guidance": "Alternative properties mod:hasSyntax Automatic extraction Extracted : extracted from the source file with previous submission as fallback."
+  "guidance": "Recommendations Definitions for the values: • JSON-LD (JSON for Linked Data): a JSON-based format for Linked Data that uses a @context to map JSON keys to IRIs. • N3 (Notation3): a superset of Turtle that adds variables, rules and quoted graphs, allowing logical reasoning. • N-Quads: a line-based format with one statement per line (subject, predicate, object and an optional graph name). • LD Patch (Linked Data Patch Format): a format for describing changes (additions and deletions) to an RDF graph, typically sent with an HTTP PATCH request. • Microdata: an HTML mechanism for annotating content with name-value pairs (itemscope, itemtype, itemprop), often used with Schema.org. It is not natively RDF. • OWL XML Serialization: an XML syntax that mirrors the structure of OWL 2 directly, without going through RDF triples. • OWL Functional Syntax: a syntax that writes axioms in a function-like form, such as SubClassOf(:Lake :WaterBody). It is used to define the OWL 2 specification. • OWL Manchester Syntax: a frame-based, user-friendly syntax that uses keywords such as Class:, SubClassOf:, some and only. It is used in Protégé. • POWDER: (Protocol for Web Description Resources): an XML-based format for publishing descriptions that apply to groups of web resources, such as all pages on a site, with information on who made them. • POWDER S: the semantic form of POWDER, expressed in OWL/RDF and usually generated automatically from a POWDER document so that reasoners can process it. • PROV-N: a human-readable notation for the PROV data model, which describes entities, activities and agents. • PROV-XML: an XML schema for representing the PROV data model. • RDFa (RDF in Attributes): a set of attributes for embedding RDF statements in HTML, XHTML or XML documents. • RDF/JSON: a simple JSON representation of triples, organised by subject and then predicate. It is a W3C Note, not a Recommendation, and JSON-LD is generally preferred. • RDF/XML: the original W3C standard XML syntax for RDF. • RDF/XML Syntax: the original W3C standard XML syntax for RDF. • Turtle (Terse RDF Triple Language): a compact, human-readable text syntax for RDF graphs, with prefixes and abbreviations. • TriG: an extension of Turtle that can represent RDF datasets, including multiple named graphs. • OBO (Open Biological and Biomedical Ontologies format): a plain-text, tag-value ontology format widely used in the life sciences, for example by the Gene Ontology. It can be mapped to a subset of OWL. Alternative properties mod:hasSyntax Automatic extraction Extracted : extracted from the source file with previous submission as fallback."
  },
  "Natural language": {
   "n": "1.12",
@@ -114,7 +114,7 @@
   "fair": "F2",
   "prop": "`omv:isOfType`",
   "example": "Traits Thesaurus: Vocabulary Global Soil Information System Ontology: Domain Ontology Observatories of the Seas Ontology: Application Ontology",
-  "guidance": "Recommendations Recommended practice is to use a controlled vocabulary such as the DCMI Type Vocabulary. To describe the file format, physical medium, or dimensions of the resource, use the property Format. Alternative properties dct:type, dc:type Automatic extraction Extracted : extracted from the source file with previous submission as fallback."
+  "guidance": "Recommendations Recommended practice is to use a controlled vocabulary such as the DCMI Type Vocabulary. To describe the file format, physical medium, or dimensions of the resource, use the property Format. • Application Ontology: is built for a specific application or use case, and typically combines and specialises parts of domain and task ontologies. • Core Ontology: defines the central concepts and relations of a broad field, shared by its subdomains. It often links upper-level and domain ontologies. • Domain Ontology: describes the concepts, relations and constraints of a specific subject area • Task Ontology: describes the concepts needed to perform a generic task or activity, such as diagnosis, classification or monitoring, independently of any particular domain. • Upper Level Ontology (top-level or foundational ontology): defines very general concepts that apply across all domains, such as object, process, quality, time and space. It supports interoperability between other ontologies. • Vocabulary: a controlled set of terms with definitions, used to describe and index data consistently. It usually has little or no formal axiomatisation, so it supports limited reasoning. Alternative properties dct:type, dc:type Automatic extraction Extracted : extracted from the source file with previous submission as fallback."
  },
  "Other identifier": {
   "n": "1.14",
@@ -491,7 +491,7 @@
   "desc": "The URL of an image or depiction representing the semantic artefact.",
   "fair": "F2",
   "prop": "`foaf:depiction`",
-  "example": "The Ecosystem Services Monitoring Ontology: https://ars.els-cdn.com/content/image/1-s2.0-S2212041625000300-gr2_lrg.jpg https://cropontology.org/pages/image/86711430-bd67-4dd0-85bd-a3adcad28a2e.jpeg",
+  "example": "The Ecosystem Services Monitoring Ontology: https://ars.els-cdn.com/content/image/1-s2.0-S2212041625000300-gr2_lrg.jpg Pearl Millet Ontology: https://cropontology.org/pages/image/86711430-bd67-4dd0-85bd-a3adcad28a2e.jpeg",
   "guidance": "Recommendations It should be a URL pointing to the image. For ontologies the class diagram can be displayed. Alternative properties doap:screenshots, schema:image Automatic extraction Extracted : extracted from the source file with previous submission as fallback."
  },
  "Logo": {
@@ -608,7 +608,7 @@
   "desc": "A related semantic artefacts that is included either physically or logically in the described semantic artefact.",
   "fair": "F2, I3",
   "prop": "`dct:hasPart`",
-  "example": "Crop Planning and Production Process Ontology: https://data.agroportal.eu/ontologies/C3POADMIN https://data.agroportal.eu/ontologies/C3POCM https://data.agroportal.eu/ontologies/C3POPLAN Show all 6 https://data.agroportal.eu/ontologies/C3POPLANT https://data.agroportal.eu/ontologies/C3POADMIN https://data.agroportal.eu/ontologies/C3POCM AGROVOC: https://data.agroportal.eu/ontologies/AGROVOC-PT-BR https://data.agroportal.eu/ontologies/FPOSOFT",
+  "example": "Crop Planning and Production Process Ontology: https://data.agroportal.eu/ontologies/C3POCM https://data.agroportal.eu/ontologies/C3POPLAN https://data.agroportal.eu/ontologies/C3POPLANT Show all 5 https://data.agroportal.eu/ontologies/C3POADMIN https://data.agroportal.eu/ontologies/C3POCM AGROVOC: https://data.agroportal.eu/ontologies/AGROVOC-PT-BR https://data.agroportal.eu/ontologies/FPOSOFT",
   "guidance": "Alternative properties dcterms:hasPart, schema:hasPart, oboInOwl:hasSubset, adms:sample Automatic extraction Extracted : extracted from the source file with previous submission as fallback."
  },
  "Similar to": {
@@ -635,7 +635,7 @@
   "desc": "Semantic artefact that comes from the same domain or discipline as the described semantic artefact.",
   "fair": "F2, I3",
   "prop": "`mod:comesFromTheSameDomain`",
-  "example": "OESO extention ontology for SIXTINE Vigne: ttps://data.agroportal.eu/ontologies/OESO-SIXTINE https://data.agroportal.eu/ontologies/OESO-PHIS https://data.agroportal.eu/ontologies/OESO-CORE Show all 4 https://data.agroportal.eu/ontologies/OESO-SUNAGRI",
+  "example": "OESO extention ontology for SIXTINE Vigne: https://data.agroportal.eu/ontologies/OESO-SIXTINE https://data.agroportal.eu/ontologies/OESO-PHIS https://data.agroportal.eu/ontologies/OESO-CORE Show all 4 https://data.agroportal.eu/ontologies/OESO-SUNAGRI",
   "guidance": "Recommendations The semantic artefact are not necessarily similar or close. Alternative properties door:comesFromTheSameDomain Automatic extraction Extracted : extracted from the source file with previous submission as fallback."
  },
  "Has equivalences with": {
@@ -806,7 +806,7 @@
   "desc": "Information about the paradigm model used to create the semantic artefact. A representation formalism that is followed to describe knowledge in a semantic artefact.",
   "fair": "R1.2",
   "prop": "`omv:conformsToKnowledgeRepresentationParadigm`",
-  "example": "Thesaurus X-RISKS: SKOS thesaurus",
+  "example": "Agricultural Traceability and Trusted Data Sharing Ontology: Logic-based declarative ontology.",
   "guidance": "Recommendations • Logic-Based systems: Use formal mathematical logic (e.g., First-Order Predicate Logic) to represent knowledge and draw absolute, provable inferences using explicit rules. • Semantic networks: Knowledge represented as a graph of nodes (concepts) connected by labeled edges (relations like is-a, part-of). • Frame-based systems: Concepts organised as structured \"frames\" with slots (attributes) and fillers (values), similar to object-oriented modeling. • Rule-based representation: Knowledge encoded as IF-THEN production rules, typical of expert systems. • Ontological engineering: Formal, explicit specifications of shared conceptualizations, combining classes, relations, and logical axioms. • Knowledge graphs: Knowledge stored as subject-predicate-object triples, forming a navigable, linked graph. • Probabilistic representation: Knowledge models that incorporate uncertainty or degrees of belief, such as Bayesian networks. Alternative properties mod:KnowledgeRepresentationFormalism, dct:conformsTo Automatic extraction Extracted : extracted from the source file with previous submission as fallback."
  },
  "Engineering methodology": {
