@@ -42,17 +42,21 @@ dialog{padding:8px;background:#fff;border:1px solid var(--line);max-width:95vw;c
 .det h3{font-size:13px;margin:10px 0 2px}.det h3:first-child{margin-top:2px}.det p{color:var(--fg);margin:3px 0}
 .v{margin-bottom:8px}.v ul{margin:2px 0 0;padding-left:18px}summary{cursor:pointer;color:var(--R);font-weight:600}
 pre{font:12px/1.4 "IBM Plex Mono",ui-monospace,monospace;white-space:pre-wrap;margin:4px 0}.det figure{max-width:420px}
+main{box-sizing:border-box;height:100vh;display:flex;flex-direction:column}
+main>*{flex:none}
+main>.wrap{flex:1 1 auto;min-height:0;max-height:none}
+@media (max-width:700px){main{height:auto}main>.wrap{flex:none;max-height:85vh}}
 </style>
 </head>
 <body>
 <main>
 <h1>OntoPortal Metadata Cheat Sheet</h1>
 <p>OntoPortal Federation Metadata Guidelines v1.0.0 (under review). Filter by Usage; select more than one level to combine them.</p>
+<p>Descriptions, examples and recommendations come from the guidelines. Screenshots are inside each row's panel; select one to enlarge it.</p>
+<p>Built from <b>OntoPortal_Metadata_guidelines.pdf</b> (version 1.0.0, created 19 Dec 2025) on 2026-12-16. Licence: CC BY 4.0.</p>
 <div class="bar" id="bar" role="group" aria-label="Filter by usage"><button id="all">All (99)</button><input id="q" type="search" placeholder="Search attributes, properties, guidance, examples" aria-label="Search"><button id="exp" type="button">Expand all</button></div>
 <p id="count" aria-live="polite"></p>
 <div class="wrap"><table><thead><tr><th><button class="h" data-tip="The metadata property, listed following the metadata organisation inside the edition page of the semantic artefact in OntoPortal." aria-describedby="tip">Attribute <span aria-hidden="true">ⓘ</span></button></th><th><button class="h" data-tip="A definition, proposed by the authors of these guidelines, focused on semantic artefacts and inspired by the original definitions of the used and alternative semantic web properties." aria-describedby="tip">Description <span aria-hidden="true">ⓘ</span></button></th><th><button class="h" data-tip="Mandatory: Properties that must be filled in within the corresponding OntoPortal metadata record.&#10;Recommended: Properties that are recommended, typically to improve the FAIRness of the semantic artefact.&#10;Optional: Properties that should be filled to add further metadata information and which might slightly also improve the FAIRness score." aria-describedby="tip">Usage <span aria-hidden="true">ⓘ</span></button></th><th><button class="h" data-tip="This tells us which FAIR principles the property is associated with, based on MOD. Changing this metadata property in OntoPortal will have an impact on the listed principles sub-scores." aria-describedby="tip">FAIR <span aria-hidden="true">ⓘ</span></button></th><th><button class="h" data-tip="This tells the semantic web property OntoPortal uses to encode the metadata. As much as possible the property is the one suggested by MOD, except for the ones which pre-exist MOD that may be different for backward compatibility." aria-describedby="tip">Property <span aria-hidden="true">ⓘ</span></button></th><th><button class="h" data-tip="Positive and negative examples of values." aria-describedby="tip">Example <span aria-hidden="true">ⓘ</span></button></th></tr></thead><tbody id="t"></tbody></table></div>
-<p>Descriptions, examples and recommendations come from the guidelines. Screenshots are inside each row's panel; select one to enlarge it.</p>
-<p>Built from <b>OntoPortal_Metadata_guidelines.pdf</b> (version 1.0.0, created 19 Dec 2025) on 2026-12-16. Licence: CC BY 4.0.</p>
 <dialog id="dlg"><img id="big" alt=""></dialog>
 <div id="tip" role="tooltip" hidden></div>
 </main>
